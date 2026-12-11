@@ -1,0 +1,737 @@
+/* ==========================================================================
+   Talangin — Atmospheric Themes (Classic, Dark, 4 Seasons, Indonesian Holidays)
+   Designed for elegance, high readability, and zero clutter.
+   ========================================================================== */
+
+/* Ambient Layer sits cleanly behind all app content */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: background 0.5s ease;
+}
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ambient-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Ensure main UI stays above ambient layer */
+.topbar {
+  z-index: 30;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Clean theme-matched surface on cards & header (0 blur lag) */
+html[data-theme]:not([data-theme="plain"]) .card,
+html[data-theme]:not([data-theme="plain"]) .kpi-card {
+  background: var(--surface-glass, var(--surface));
+}
+
+html[data-theme]:not([data-theme="plain"]) .topbar {
+  background: var(--topbar-bg, var(--surface));
+  border-bottom-color: var(--topbar-border, var(--border));
+  backdrop-filter: none;
+}
+
+/* Static Google-Doodle-style theme emblem next to "Talangin" */
+.brand-theme-accent {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brand-theme-accent:empty {
+  display: none;
+}
+
+.brand-accent-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+}
+
+.brand-accent-img.accent-tall {
+  height: 32px;
+}
+
+.brand-accent-img.accent-screen {
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+
+.brand-accent-img.accent-plain-png {
+  mix-blend-mode: normal;
+  height: 34px;
+  opacity: 0.95;
+}
+
+/* Reduced motion mode */
+html[data-reduced-motion="true"] .ambient-canvas,
+html[data-reduced-motion="true"] .lantern-sway {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. DARK MODE
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg: #111214;
+  --surface: #1a1c20;
+  --surface-glass: rgba(26, 28, 32, 0.92);
+  --surface-2: #24272d;
+  --surface-hover: #202329;
+  --topbar-bg: rgba(17, 18, 20, 0.88);
+  --border: #2c3038;
+  --border-strong: #3c424d;
+  --ink-1: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --brand: #f05a3a;
+  --brand-hover: #ff6e4f;
+  --brand-soft: rgba(240, 90, 58, 0.14);
+  --brand-border: rgba(240, 90, 58, 0.35);
+  --success: #22c55e;
+  --success-hover: #16a34a;
+  --success-soft: rgba(34, 197, 94, 0.13);
+  --success-border: rgba(34, 197, 94, 0.32);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.32);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.32);
+}
+
+html[data-theme="dark"] .group-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .compact-item-row.is-extra {
+  background: rgba(245, 158, 11, 0.06);
+}
+
+/* Keep paper receipt looking like authentic white thermal paper even in Dark / Night Themes */
+html[data-theme="dark"] .receipt-paper,
+html[data-theme="nyepi"] .receipt-paper,
+html[data-theme="ramadan"] .receipt-paper {
+  background: #ffffff;
+  color: #18181b;
+}
+
+html[data-theme="dark"] .receipt-paper .rcpt-meta,
+html[data-theme="dark"] .receipt-paper .rcpt-section-title,
+html[data-theme="dark"] .receipt-paper .rcpt-item-row,
+html[data-theme="dark"] .receipt-paper .rcpt-footer-sub,
+html[data-theme="nyepi"] .receipt-paper .rcpt-meta,
+html[data-theme="nyepi"] .receipt-paper .rcpt-section-title,
+html[data-theme="nyepi"] .receipt-paper .rcpt-item-row,
+html[data-theme="nyepi"] .receipt-paper .rcpt-footer-sub,
+html[data-theme="ramadan"] .receipt-paper .rcpt-meta,
+html[data-theme="ramadan"] .receipt-paper .rcpt-section-title,
+html[data-theme="ramadan"] .receipt-paper .rcpt-item-row,
+html[data-theme="ramadan"] .receipt-paper .rcpt-footer-sub {
+  color: #52525b;
+}
+
+html[data-theme="dark"] .receipt-paper .rcpt-footer,
+html[data-theme="nyepi"] .receipt-paper .rcpt-footer,
+html[data-theme="ramadan"] .receipt-paper .rcpt-footer {
+  color: #18181b;
+}
+
+/* ==========================================================================
+   2. FOUR SEASONS (Harmonized Header + Card Surfaces + Borders)
+   ========================================================================== */
+html[data-theme="spring"] {
+  --bg: #fceef2;
+  --surface: #fffafc;
+  --surface-glass: #fffafc;
+  --surface-2: #f8e5eb;
+  --surface-hover: #fdf3f6;
+  --topbar-bg: #fae4eb;
+  --topbar-border: #ecc8d4;
+  --border: #edd5dd;
+  --border-strong: #dfbcc8;
+  --brand: #d94c76;
+  --brand-hover: #be3b62;
+  --brand-soft: #fdebf0;
+  --brand-border: #f3c1d1;
+}
+html[data-theme="spring"] .ambient-layer {
+  background: radial-gradient(circle at 12% 10%, rgba(249, 168, 212, 0.24), transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(167, 243, 208, 0.18), transparent 40%),
+    linear-gradient(180deg, #fceef2 0%, #f8f2f4 100%);
+}
+
+html[data-theme="summer"] {
+  --bg: #fff8e4;
+  --surface: #fffef9;
+  --surface-glass: #fffef9;
+  --surface-2: #fef0c7;
+  --surface-hover: #fffbeb;
+  --topbar-bg: #fef1c2;
+  --topbar-border: #f4d57c;
+  --border: #f3e0a8;
+  --border-strong: #e6c978;
+  --brand: #f97316;
+  --brand-hover: #ea580c;
+  --brand-soft: #ffedd5;
+  --brand-border: #fdba74;
+}
+html[data-theme="summer"] .ambient-layer {
+  background: radial-gradient(circle at 86% 6%, rgba(250, 204, 21, 0.34), transparent 44%),
+    radial-gradient(circle at 12% 28%, rgba(251, 146, 60, 0.18), transparent 48%),
+    linear-gradient(180deg, #fff6d8 0%, #fffbf0 100%);
+}
+
+html[data-theme="autumn"] {
+  --bg: #f8efe6;
+  --surface: #fffcf9;
+  --surface-glass: #fffcf9;
+  --surface-2: #f1e4d6;
+  --surface-hover: #fbf5ee;
+  --topbar-bg: #f4e6d7;
+  --topbar-border: #e1ccb6;
+  --border: #e6d8c9;
+  --border-strong: #d4c0ab;
+  --brand: #c2511f;
+  --brand-hover: #a44115;
+  --brand-soft: #fceee5;
+  --brand-border: #eec5ad;
+}
+html[data-theme="autumn"] .ambient-layer {
+  background: radial-gradient(circle at 15% 8%, rgba(251, 146, 60, 0.18), transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(217, 119, 6, 0.14), transparent 42%),
+    linear-gradient(180deg, #f7ecdf 0%, #f5f0ea 100%);
+}
+
+html[data-theme="winter"] {
+  --bg: #eaf1f8;
+  --surface: #f9fcff;
+  --surface-glass: #f9fcff;
+  --surface-2: #e0eaf5;
+  --surface-hover: #f1f6fc;
+  --topbar-bg: #e1ecf8;
+  --topbar-border: #c4d7ec;
+  --border: #d2e0ee;
+  --border-strong: #b9cde2;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #e8f1ff;
+  --brand-border: #b8d3fe;
+}
+html[data-theme="winter"] .ambient-layer {
+  background: radial-gradient(circle at 50% 0%, rgba(186, 230, 253, 0.34), transparent 55%),
+    linear-gradient(180deg, #e4effa 0%, #f1f5fa 100%);
+}
+
+/* ==========================================================================
+   3. INDONESIAN HOLIDAYS (Harmonized Header + Card Surfaces + Borders)
+   ========================================================================== */
+
+/* NATAL — Deep Pine, Warm Gold & Cranberry */
+html[data-theme="natal"] {
+  --bg: #eaf1ec;
+  --surface: #fbfdfb;
+  --surface-glass: #fbfdfb;
+  --surface-2: #e2ece5;
+  --surface-hover: #f2f7f3;
+  --topbar-bg: #e3ede6;
+  --topbar-border: #c5d7ca;
+  --border: #d3e1d7;
+  --border-strong: #bacdc0;
+  --brand: #b91c1c;
+  --brand-hover: #991b1b;
+  --brand-soft: #fceeed;
+  --brand-border: #f0bdbb;
+  --success: #166534;
+}
+html[data-theme="natal"] .ambient-layer {
+  background: radial-gradient(circle at 15% 0%, rgba(22, 101, 52, 0.14), transparent 46%),
+    radial-gradient(circle at 85% 5%, rgba(185, 28, 28, 0.08), transparent 40%),
+    linear-gradient(180deg, #e2ece5 0%, #eff4f0 60%, #edf2ee 100%);
+}
+
+/* RAMADAN & IDUL FITRI — Serene Emerald Night & Champagne Gold */
+html[data-theme="ramadan"] {
+  --bg: #0c1a17;
+  --surface: #132722;
+  --surface-glass: rgba(19, 39, 34, 0.92);
+  --surface-2: #1a352e;
+  --surface-hover: #17302a;
+  --topbar-bg: rgba(12, 26, 23, 0.92);
+  --border: #23453c;
+  --border-strong: #325e52;
+  --ink-1: #eef7f4;
+  --ink-2: #a5c9be;
+  --ink-3: #6e998c;
+  --brand: #f59e0b;
+  --brand-hover: #d97706;
+  --brand-soft: rgba(245, 158, 11, 0.14);
+  --brand-border: rgba(245, 158, 11, 0.35);
+  --success: #34d399;
+  --success-hover: #10b981;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --success-border: rgba(52, 211, 153, 0.32);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.32);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.32);
+}
+html[data-theme="ramadan"] .ambient-layer {
+  background: radial-gradient(circle at 86% 8%, rgba(251, 191, 36, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.14), transparent 48%),
+    linear-gradient(180deg, #091613 0%, #122822 100%);
+}
+html[data-theme="ramadan"] .btn-primary,
+html[data-theme="ramadan"] .brand-mark,
+html[data-theme="ramadan"] .group-tab.active {
+  color: #18181b;
+}
+html[data-theme="ramadan"] .group-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+html[data-theme="ramadan"] .compact-item-row.is-extra {
+  background: rgba(251, 191, 36, 0.06);
+}
+
+/* Bedug drummer perched cleanly right on top of the Scan Screenshot card border in Ramadan mode */
+.scanner-card {
+  position: relative;
+}
+
+.ramadan-bedug-perch {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  right: 20px;
+  width: 78px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+html[data-theme="ramadan"] .ramadan-bedug-perch {
+  display: block;
+}
+
+html[data-theme="ramadan"] .scanner-card {
+  margin-top: 24px;
+}
+
+.ramadan-bedug-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.85;
+}
+
+@keyframes bedugBeat {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  20% {
+    transform: rotate(-3deg) scaleY(1.03);
+  }
+  38% {
+    transform: rotate(2.5deg) scaleY(0.97);
+  }
+  58% {
+    transform: rotate(-1.5deg) scaleY(1.01);
+  }
+}
+
+.scene-ramadan-night {
+  mix-blend-mode: screen;
+  opacity: 0.25;
+  filter: invert(1) sepia(0.45) saturate(1.4) hue-rotate(6deg);
+}
+
+/* IMLEK — Imperial Crimson & Warm Gold */
+html[data-theme="imlek"] {
+  --bg: #f9ecea;
+  --surface: #fffbfa;
+  --surface-glass: #fffbfa;
+  --surface-2: #f4e1de;
+  --surface-hover: #fdf2f0;
+  --topbar-bg: #f6e2df;
+  --topbar-border: #e5c4bf;
+  --border: #ebd4d0;
+  --border-strong: #dab8b2;
+  --brand: #be123c;
+  --brand-hover: #9f1239;
+  --brand-soft: #fdecef;
+  --brand-border: #f7c2cc;
+}
+html[data-theme="imlek"] .ambient-layer {
+  background: radial-gradient(circle at 14% 6%, rgba(225, 29, 72, 0.13), transparent 42%),
+    radial-gradient(circle at 86% 6%, rgba(234, 179, 8, 0.16), transparent 40%),
+    linear-gradient(180deg, #f7e6e3 0%, #f9f2ef 100%);
+}
+
+/* NYEPI — Serene Twilight Indigo & Starlight (Dark-sky calm theme) */
+html[data-theme="nyepi"] {
+  --bg: #131624;
+  --surface: #1b2033;
+  --surface-glass: rgba(27, 32, 51, 0.9);
+  --surface-2: #242a42;
+  --surface-hover: #21263c;
+  --topbar-bg: rgba(19, 22, 36, 0.88);
+  --border: #2e3654;
+  --border-strong: #404b72;
+  --ink-1: #eef2ff;
+  --ink-2: #a5b4fc;
+  --ink-3: #7c89b8;
+  --brand: #eab308;
+  --brand-hover: #ca8a04;
+  --brand-soft: rgba(234, 179, 8, 0.14);
+  --brand-border: rgba(234, 179, 8, 0.34);
+  --success: #34d399;
+  --success-hover: #10b981;
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --success-border: rgba(52, 211, 153, 0.3);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.32);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.32);
+}
+html[data-theme="nyepi"] .ambient-layer {
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22), transparent 55%),
+    linear-gradient(180deg, #0f1324 0%, #191f38 100%);
+}
+html[data-theme="nyepi"] .btn-primary {
+  color: #18181b;
+}
+html[data-theme="nyepi"] .brand-mark {
+  color: #18181b;
+}
+html[data-theme="nyepi"] .group-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #18181b;
+}
+
+/* WAISAK — Warm Lotus Amber & Soft Gold */
+html[data-theme="waisak"] {
+  --bg: #f8f1e4;
+  --surface: #fffdf9;
+  --surface-glass: #fffdf9;
+  --surface-2: #f1e6d2;
+  --surface-hover: #fbf6ec;
+  --topbar-bg: #f4e9d6;
+  --topbar-border: #e0cfb1;
+  --border: #e8dbc5;
+  --border-strong: #d6c3a4;
+  --brand: #b45309;
+  --brand-hover: #92400e;
+  --brand-soft: #fdf2de;
+  --brand-border: #f0ce97;
+}
+html[data-theme="waisak"] .ambient-layer {
+  background: radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.2), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.1), transparent 40%),
+    linear-gradient(180deg, #f6eee0 0%, #faf5eb 100%);
+}
+
+/* 17 AGUSTUS — Refined Merah Putih */
+html[data-theme="merdeka"] {
+  --bg: #f8eeee;
+  --surface: #fffcfc;
+  --surface-glass: #fffcfc;
+  --surface-2: #f3e3e3;
+  --surface-hover: #fcf3f3;
+  --topbar-bg: #f5e2e2;
+  --topbar-border: #e4c2c2;
+  --border: #ebd5d5;
+  --border-strong: #dababa;
+  --brand: #dc2626;
+  --brand-hover: #b91c1c;
+  --brand-soft: #fdecec;
+  --brand-border: #f8c0c0;
+}
+html[data-theme="merdeka"] .ambient-layer {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.11) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(180deg, #f8ebeb 0%, #f6f3f3 100%);
+}
+
+/* ==========================================================================
+   Atmospheric Decorative Silhouettes (Tasteful & Subtle)
+   ========================================================================== */
+/* Static corner scene silhouettes (zero moving image GPU overhead) */
+.scene-asset-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scene-bottom-right {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: min(380px, 46vw);
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.scene-bottom-right.scene-panjat {
+  width: min(210px, 28vw);
+  right: 18px;
+  opacity: 0.26;
+}
+
+.scene-bottom-left {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: min(290px, 36vw);
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.scene-bottom-right.scene-screen {
+  mix-blend-mode: screen;
+  opacity: 0.36;
+}
+
+/* 17 Agustus subtle red-white bunting flags along top */
+.merdeka-bunting {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 36px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* Smooth undulating wave flight path (naik-turun seperti terbang di langit) */
+@keyframes santaGlide {
+  0% {
+    transform: translate3d(0, 8px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.3;
+  }
+  16% {
+    transform: translate3d(20vw, -18px, 0) rotate(3deg);
+  }
+  32% {
+    transform: translate3d(40vw, 16px, 0) rotate(-4deg);
+  }
+  48% {
+    transform: translate3d(60vw, -20px, 0) rotate(3deg);
+  }
+  64% {
+    transform: translate3d(80vw, 16px, 0) rotate(-4deg);
+  }
+  80% {
+    transform: translate3d(100vw, -16px, 0) rotate(3deg);
+  }
+  94% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 380px), 10px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+.decor-bottom-right {
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.decor-bottom-left {
+  position: absolute;
+  left: 18px;
+  bottom: 0;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.decor-top-right {
+  position: absolute;
+  top: 58px;
+  right: 24px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.decor-top-left {
+  position: absolute;
+  top: 58px;
+  left: 24px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.lantern-sway {
+  transform-origin: top center;
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* ==========================================================================
+   Theme Switcher Popover
+   ========================================================================== */
+.theme-menu-wrap {
+  position: relative;
+}
+
+.theme-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 310px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 12px;
+  z-index: 55;
+}
+
+.theme-pop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.theme-pop-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.theme-pop-auto {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.theme-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  margin: 10px 0 6px;
+}
+
+.theme-group-label:first-of-type {
+  margin-top: 4px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.theme-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-hover);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.theme-opt:hover {
+  border-color: var(--border-strong);
+}
+
+.theme-opt.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.theme-ico {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.theme-ico svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.theme-pop-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .theme-popover {
+    width: 280px;
+    right: -40px;
+  }
+  .decor-bottom-right,
+  .decor-bottom-left {
+    opacity: 0.09;
+  }
+}

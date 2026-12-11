@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talangin — Split Makan Siang Kantor &amp; Struk WA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes.css" />
+</head>
+<body>
+  <!-- Atmospheric Seasonal / Holiday Background Layer -->
+  <div class="ambient-layer" aria-hidden="true">
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+    <div id="ambientDecor" class="ambient-decor"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">T.</div>
+        <h1 class="brand-title">Talangin</h1>
+        <span id="brandThemeAccent" class="brand-theme-accent" aria-hidden="true"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="theme-menu-wrap">
+          <button id="btnThemeMenu" class="btn btn-ghost" type="button" title="Pilih Tema Musim &amp; Hari Besar">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 3 3 0 0 0 3-3c0-1.1-.9-2-2-2h-1a2 2 0 0 1-2-2"/></svg>
+            <span id="themeActiveLabel" class="hide-sm">Tema</span>
+          </button>
+          <div id="themePopover" class="theme-popover hidden" role="dialog" aria-label="Pilih Tema">
+            <div class="theme-pop-header">
+              <span class="theme-pop-title">Tema Tampilan</span>
+              <span id="themeAutoHint" class="theme-pop-auto"></span>
+            </div>
+            <div id="themeGroupsContainer"></div>
+            <div class="theme-pop-footer">
+              <label class="check-row">
+                <input id="checkReducedMotion" type="checkbox" />
+                <span>Kurangi animasi (mode statis &amp; hemat baterai)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <button id="btnSummary" class="btn btn-ghost" type="button" title="Ringkasan total nalangin &amp; mutasi">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="hide-sm">Ringkasan</span>
+        </button>
+        <button id="btnDebtBook" class="btn btn-ghost" type="button" title="Buku Utang (Semua yang belum bayar)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="hide-sm">Buku Utang</span>
+          <span id="debtCountBadge" class="badge-pill badge-debt hidden">0</span>
+        </button>
+        <button id="btnHistory" class="btn btn-ghost" type="button" title="Histori Pesanan">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span class="hide-sm">Histori</span>
+          <span id="historyCountBadge" class="badge-pill">1</span>
+        </button>
+        <button id="btnApiSettings" class="btn btn-ghost" type="button" title="Pengaturan Gemini API">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span>API Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Session & Group Bar -->
+    <section class="session-bar">
+      <div class="session-title-wrap">
+        <input
+          id="sessionTitleInput"
+          class="session-title-input"
+          type="text"
+          placeholder="Nama pesanan (mis. Sambelan Jozz)"
+          aria-label="Nama sesi pesanan"
+        />
+        <div class="session-btn-group">
+          <button id="btnClearGroup" class="btn btn-sm btn-danger-ghost" type="button" title="Kosongkan semua item &amp; hitungan di group ini">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            Clear
+          </button>
+          <button id="btnNewSession" class="btn btn-sm btn-outline" type="button">+ Pesanan Baru</button>
+        </div>
+      </div>
+
+      <div class="group-tabs-wrap">
+        <div id="groupTabs" class="group-tabs" role="tablist"></div>
+        <button id="btnAddGroup" class="btn btn-sm btn-subtle" type="button">+ Tambah Group</button>
+      </div>
+    </section>
+
+    <!-- 2-Column Responsive Grid -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN: Scanner & Editor -->
+      <div class="col-left">
+        <!-- Screenshot Scanner Card -->
+        <section class="card scanner-card">
+          <div class="ramadan-bedug-perch" aria-hidden="true">
+            <img class="ramadan-bedug-img" src="assets/ramadan-bedug.png" alt="" />
+          </div>
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Scan Screenshot</h2>
+              <p class="card-desc">Upload atau tekan Ctrl+V beberapa screenshot sekaligus (overlap otomatis digabung)</p>
+            </div>
+            <button id="btnLoadSample" class="btn btn-xs btn-subtle" type="button">
+              Muat Contoh
+            </button>
+          </div>
+
+          <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload screenshot ShopeeFood">
+            <input id="fileInput" type="file" accept="image/*" multiple hidden />
+            <div class="dropzone-icon">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="dropzone-text">
+              <strong>Pilih, seret, atau paste screenshot (Ctrl+V)</strong>
+              <span>Mendukung beberapa gambar urutan scroll atas ke bawah</span>
+            </div>
+          </div>
+
+          <div id="previewStrip" class="preview-strip hidden"></div>
+
+          <div class="scanner-actions">
+            <button id="btnScanNow" class="btn btn-primary btn-full" type="button" disabled>
+              Scan Otomatis dengan Gemini
+            </button>
+          </div>
+          <div id="scanStatus" class="scan-status hidden" role="status"></div>
+        </section>
+
+        <!-- Order Info Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Info Group</h2>
+            <button id="btnDeleteGroup" class="btn btn-xs btn-danger-ghost hidden" type="button">
+              Hapus Group
+            </button>
+          </div>
+
+          <div class="form-grid-3">
+            <label class="field">
+              <span>Nama Restoran</span>
+              <input id="inputRestaurant" type="text" placeholder="mis. Sambelan Jozz" />
+            </label>
+            <label class="field">
+              <span>Nama Group</span>
+              <input id="inputGroupName" type="text" placeholder="mis. Group 1" />
+            </label>
+            <label class="field">
+              <span>Host / Yang Nalangin</span>
+              <input id="inputHost" type="text" placeholder="mis. runilagi" />
+            </label>
+          </div>
+        </section>
+
+        <!-- Items Editor Card -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daftar Pesanan</h2>
+              <p id="itemsSummaryDesc" class="card-desc">0 item &bull; 0 orang &bull; Subtotal Rp0</p>
+            </div>
+          </div>
+
+          <!-- Quick Add Form at Top -->
+          <form id="quickAddForm" class="quick-add-box" autocomplete="off">
+            <div class="quick-add-title">Tambah Item Baru</div>
+            <div class="quick-add-grid-top">
+              <input id="qaBuyer" class="item-input" type="text" placeholder="Nama pemesan (mis. runilagi)" required />
+              <input id="qaMenu" class="item-input" type="text" placeholder="Nama menu (mis. Paket Combo Ayam)" required />
+            </div>
+            <div class="quick-add-grid-bottom">
+              <input id="qaLabel" class="item-input" type="text" placeholder="Label (opsional, mis. Flash Sale)" />
+              <input id="qaQty" class="item-input mono" type="number" min="1" value="1" title="Qty" required />
+              <input id="qaPrice" class="item-input mono" type="number" min="0" placeholder="Harga Asli Rp" required />
+              <button id="qaExtraBtn" type="button" class="extra-toggle" title="Tandai lauk ekstra (bebas biaya layanan)">
+                Ekstra
+              </button>
+              <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+            </div>
+          </form>
+
+          <!-- Compact Order Table -->
+          <div id="itemsTableWrap" class="compact-items-wrap">
+            <div class="compact-items-head">
+              <span>Pemesan &amp; Menu</span>
+              <span class="num">Qty</span>
+              <span class="num">Asli</span>
+              <span class="num">Bayar</span>
+              <span></span>
+            </div>
+            <div id="itemsList" class="compact-items-body"></div>
+          </div>
+
+          <div id="itemsEmpty" class="empty-state hidden">
+            Belum ada item pesanan. Upload screenshot di atas, isi form di atas, atau klik <strong>Muat Contoh</strong>.
+          </div>
+        </section>
+
+        <!-- Discounts, Fees & Rules Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Diskon, Biaya &amp; Aturan</h2>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Diskon Group Order (Rp)</span>
+              <input id="inputDiscountGroup" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Voucher Diskon (Rp)</span>
+              <input id="inputDiscountVoucher" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Diskon Lainnya (Rp)</span>
+              <input id="inputDiscountOther" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Biaya Pengiriman / Ongkir (Rp)</span>
+              <input id="inputDeliveryFee" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Biaya Layanan (Rp)</span>
+              <input id="inputServiceFee" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Biaya Lain / Kemasan (Rp)</span>
+              <input id="inputOtherFee" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span>Pembagian Ongkir &amp; Layanan</span>
+              <select id="selectFeeSplit">
+                <option value="main_portion">Per Porsi Utama (Ekstra bebas biaya)</option>
+                <option value="per_person">Rata per Orang</option>
+                <option value="proportional">Proporsional Harga Menu</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Pembulatan ke Atas</span>
+              <select id="selectRounding">
+                <option value="100">Kelipatan Rp100</option>
+                <option value="500">Kelipatan Rp500</option>
+                <option value="1000">Kelipatan Rp1.000</option>
+                <option value="0">Eksak (Tanpa Bulatkan)</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Summary, WA Preview, Receipt & Tracker -->
+      <div class="col-right">
+        <div class="sticky-right">
+          <!-- KPI Summary Strip -->
+          <section class="summary-strip">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Bayar Asli</span>
+              <strong id="kpiGrandTotal" class="kpi-value mono">Rp0</strong>
+              <span id="kpiSubtotalMeta" class="kpi-meta">Subtotal Rp0</span>
+            </div>
+            <div class="kpi-card kpi-highlight">
+              <span class="kpi-label">Total Terkumpul</span>
+              <strong id="kpiCollected" class="kpi-value mono">Rp0</strong>
+              <span id="kpiSurplusMeta" class="kpi-meta">Selisih +Rp0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Diskon Makanan</span>
+              <strong id="kpiDiscountPct" class="kpi-value mono">0%</strong>
+              <span id="kpiDiscountRp" class="kpi-meta">-Rp0</span>
+            </div>
+          </section>
+
+          <!-- Output Card with Tabs -->
+          <section class="card output-card">
+            <div class="segmented-tabs" role="tablist">
+              <button class="seg-tab active" data-tab="wa" type="button" role="tab">Chat WA</button>
+              <button class="seg-tab" data-tab="receipt" type="button" role="tab">Struk</button>
+              <button class="seg-tab" data-tab="tracker" type="button" role="tab">
+                Bayar <span id="trackerTabBadge" class="mini-badge">0/0</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: WhatsApp Message -->
+            <div id="tabPanelWa" class="tab-panel active">
+              <div class="wa-options">
+                <label class="check-chip">
+                  <input id="optIncludeMenu" type="checkbox" checked />
+                  <span>Rincian menu</span>
+                </label>
+                <label class="check-chip">
+                  <input id="optIncludeNotes" type="checkbox" checked />
+                  <span>Catatan diskon</span>
+                </label>
+                <label class="check-chip">
+                  <input id="optIncludePaidStatus" type="checkbox" />
+                  <span>Status lunas</span>
+                </label>
+              </div>
+
+              <div class="wa-bubble-wrap">
+                <pre id="waPreview" class="wa-preview"></pre>
+              </div>
+
+              <div class="wa-actions">
+                <button id="btnCopyWa" class="btn btn-whatsapp btn-lg" type="button">
+                  <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy Chat WhatsApp
+                </button>
+                <a id="btnOpenWa" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+                  Buka WA ↗
+                </a>
+              </div>
+              <button id="btnCopyAllGroups" class="btn btn-subtle btn-full hidden" type="button">
+                Copy Semua Group Sekaligus
+              </button>
+              <p class="privacy-note">
+                Tanpa info rekening atau e-wallet — kirim nomor rekeningmu terpisah di WA biar tetap aman.
+              </p>
+            </div>
+
+            <!-- TAB 2: Thermal Receipt -->
+            <div id="tabPanelReceipt" class="tab-panel">
+              <div class="wa-options">
+                <label class="check-chip">
+                  <input id="optReceiptPaid" type="checkbox" />
+                  <span>Tampilkan status [LUNAS] di struk</span>
+                </label>
+              </div>
+
+              <div class="receipt-stage">
+                <div id="receiptPreview" class="receipt-paper"></div>
+              </div>
+
+              <div class="receipt-actions">
+                <button id="btnCopyReceipt" class="btn btn-primary btn-lg" type="button">
+                  <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy Gambar Struk
+                </button>
+                <button id="btnDownloadReceipt" class="btn btn-outline" type="button">
+                  Unduh PNG
+                </button>
+              </div>
+              <p class="privacy-note">
+                Klik Copy Gambar Struk lalu langsung tekan Ctrl+V di grup WhatsApp.
+              </p>
+            </div>
+
+            <!-- TAB 3: Payment Tracker -->
+            <div id="tabPanelTracker" class="tab-panel">
+              <div class="tracker-summary">
+                <div class="tracker-progress-head">
+                  <span id="trackerProgressLabel">0 / 0 orang lunas</span>
+                  <strong id="trackerMoneyLabel" class="mono">Rp0 / Rp0</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="trackerProgressBar" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="tracker-quick-actions">
+                  <button id="btnMarkAllPaid" class="btn btn-xs btn-subtle" type="button">Tandai Semua Lunas</button>
+                  <button id="btnResetPaid" class="btn btn-xs btn-ghost" type="button">Reset</button>
+                </div>
+              </div>
+              <div id="trackerList" class="tracker-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Copy Bar -->
+  <div class="mobile-bar">
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-label">Total Terkumpul</span>
+      <strong id="mobileTotal" class="mono">Rp0</strong>
+    </div>
+    <button id="btnMobileCopy" class="btn btn-whatsapp" type="button">Copy Chat WA</button>
+  </div>
+
+  <!-- Ringkasan (Summary Nalangin) Drawer -->
+  <div id="summaryDrawerBackdrop" class="modal-backdrop hidden">
+    <aside class="drawer drawer-wide" role="dialog" aria-label="Ringkasan Nalangin">
+      <div class="drawer-header">
+        <div>
+          <h2>Ringkasan Nalangin</h2>
+          <p id="summaryPeriodSub" class="drawer-sub">Rekap seluruh pesanan tanpa perlu scroll histori</p>
+        </div>
+        <button id="btnCloseSummary" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="summary-filter-bar">
+        <button class="sum-filter-btn active" data-period="all" type="button">Semua</button>
+        <button class="sum-filter-btn" data-period="month" type="button">Bulan Ini</button>
+        <button class="sum-filter-btn" data-period="week" type="button">Minggu Ini</button>
+      </div>
+      <div id="summaryBody" class="history-list"></div>
+    </aside>
+  </div>
+
+  <!-- Buku Utang Drawer -->
+  <div id="debtDrawerBackdrop" class="modal-backdrop hidden">
+    <aside class="drawer drawer-wide" role="dialog" aria-label="Buku Utang">
+      <div class="drawer-header">
+        <div>
+          <h2>Buku Utang</h2>
+          <p id="debtSummarySub" class="drawer-sub">Rekap semua yang belum lunas dari seluruh histori</p>
+        </div>
+        <button id="btnCloseDebt" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="debt-banner">
+        <div>
+          <span class="debt-banner-label">Total Belum Dibayar</span>
+          <strong id="debtTotalMoney" class="debt-banner-value mono">Rp0</strong>
+        </div>
+        <button id="btnCopyAllDebts" class="btn btn-whatsapp btn-sm" type="button">
+          Copy Rekap WA
+        </button>
+      </div>
+      <div id="debtList" class="history-list"></div>
+    </aside>
+  </div>
+
+  <!-- History Drawer -->
+  <div id="historyDrawerBackdrop" class="modal-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-label="Histori Pesanan">
+      <div class="drawer-header">
+        <h2>Histori Pesanan</h2>
+        <button id="btnCloseHistory" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="drawer-actions">
+        <button id="btnDrawerNew" class="btn btn-primary btn-sm" type="button">+ Pesanan Baru</button>
+        <button id="btnDrawerSample" class="btn btn-subtle btn-sm" type="button">Muat Contoh</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div class="drawer-footer">
+        <div class="drawer-backup-actions">
+          <button id="btnExportBackup" class="btn btn-outline btn-sm" type="button">Export Backup</button>
+          <button id="btnImportBackup" class="btn btn-outline btn-sm" type="button">Import Backup</button>
+          <input id="importBackupInput" type="file" accept="application/json,.json" hidden />
+        </div>
+        <p class="drawer-footer-note">Hanya histori pesanan &amp; status bayar (API Key tidak ikut diekspor).</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- API Key Settings Modal -->
+  <div id="apiModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-label="Pengaturan Gemini API">
+      <div class="modal-header">
+        <h2>Pengaturan Gemini API</h2>
+        <button id="btnCloseApi" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          API Key hanya dipakai langsung dari browsermu ke Google Gemini untuk membaca screenshot ShopeeFood (<code>store: false</code>).
+          Belum punya? Buat gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>.
+        </p>
+
+        <label class="field">
+          <span>Gemini API Key</span>
+          <input id="inputApiKey" type="password" placeholder="AIzaSy..." autocomplete="off" />
+        </label>
+
+        <label class="field" style="margin-top: 12px;">
+          <span>Model Gemini</span>
+          <select id="selectGeminiModel"></select>
+        </label>
+
+        <label class="check-row" style="margin-top: 14px;">
+          <input id="checkPersistApiKey" type="checkbox" />
+          <span>Simpan API Key di browser ini (jika tidak dicentang, otomatis hilang saat tab ditutup)</span>
+        </label>
+
+        <div class="usage-box">
+          <div class="usage-box-head">
+            <span>Pemakaian Hari Ini</span>
+            <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">Cek Limit AI Studio ↗</a>
+          </div>
+          <div id="apiUsageText" class="usage-box-val mono">0 scan &bull; 0 token</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnClearApiKey" class="btn btn-danger-ghost btn-sm" type="button">Hapus Key</button>
+        <button id="btnSaveApiKey" class="btn btn-primary" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script defer src="js/billing.js"></script>
+  <script defer src="js/gemini.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/receipt.js"></script>
+  <script defer src="js/themes.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
