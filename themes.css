@@ -309,6 +309,7 @@ html[data-theme="ramadan"] .ambient-layer {
     linear-gradient(180deg, #091613 0%, #122822 100%);
 }
 html[data-theme="ramadan"] .btn-primary,
+html[data-theme="ramadan"] .btn-tutorial:hover,
 html[data-theme="ramadan"] .brand-mark,
 html[data-theme="ramadan"] .group-tab.active,
 html[data-theme="ramadan"] .tutorial-num {

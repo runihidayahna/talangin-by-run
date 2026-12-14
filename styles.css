@@ -415,6 +415,18 @@ body {
   color: var(--ink-1);
 }
 
+.btn-tutorial {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand-border);
+}
+
+.btn-tutorial:hover:not(:disabled) {
+  background: var(--brand);
+  color: #ffffff;
+  border-color: var(--brand);
+}
+
 .btn-danger-ghost {
   background: transparent;
   color: var(--danger);
@@ -1623,9 +1635,9 @@ body {
   margin-top: 1px;
 }
 
-.tutorial-step-content strong {
-  display: block;
+.tutorial-step-title {
   font-size: var(--text-base);
+  font-weight: 700;
   color: var(--ink-1);
   margin-bottom: 3px;
 }
@@ -1634,7 +1646,13 @@ body {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--ink-2);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.tutorial-step-content p strong {
+  display: inline;
+  font-weight: 600;
+  color: var(--ink-1);
 }
 
 .tutorial-step-content code {

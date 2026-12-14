@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Talangin — Split Makan Siang Kantor &amp; Struk WA</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <link rel="stylesheet" href="themes.css?v=2" />
 </head>
 <body>
@@ -60,9 +61,9 @@
           <span class="hide-sm">Histori</span>
           <span id="historyCountBadge" class="badge-pill">1</span>
         </button>
-        <button id="btnTutorial" class="btn btn-ghost" type="button" title="Panduan singkat cara pakai Talangin">
+        <button id="btnTutorial" class="btn btn-tutorial" type="button" title="Panduan singkat cara pakai Talangin">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span class="hide-sm">Tutorial</span>
+          <span>Tutorial</span>
         </button>
         <button id="btnApiSettings" class="btn btn-ghost" type="button" title="Pengaturan Gemini API">
           <span id="apiStatusDot" class="status-dot"></span>
@@ -530,51 +531,50 @@
       </div>
       <div class="modal-body tutorial-body">
         <p class="modal-desc">
-          Hitung split bill makan siang kantor dalam hitungan detik — bisa scan screenshot ShopeeFood otomatis atau input manual.
+          Split bill makan siang bareng tanpa ribet hitung manual.
         </p>
 
         <ol class="tutorial-steps">
           <li class="tutorial-step">
             <span class="tutorial-num">1</span>
             <div class="tutorial-step-content">
-              <strong>Mulai dari Kosong atau Scan Screenshot</strong>
+              <div class="tutorial-step-title">Masukkan Pesanan</div>
               <p>
-                Klik <strong>Clear</strong> atau <strong>+ Pesanan Baru</strong> untuk menghapus contoh bawaan.
-                Untuk scan otomatis, isi <strong>API Key</strong> (gratis dari Google AI Studio), lalu upload atau tekan <code>Ctrl+V</code> beberapa screenshot ShopeeFood sekaligus. Tanpa API Key, kamu tetap bisa input manual lewat form <em>Tambah Item Baru</em>.
+                Klik <strong>Clear</strong> atau <strong>+ Pesanan Baru</strong> untuk mulai dari kosong. Bisa input manual, atau scan screenshot ShopeeFood otomatis (upload / <code>Ctrl+V</code> setelah isi <strong>API Key</strong> gratis dari Google AI Studio).
               </p>
             </div>
           </li>
           <li class="tutorial-step">
             <span class="tutorial-num">2</span>
             <div class="tutorial-step-content">
-              <strong>Cek Diskon, Ongkir &amp; Item Ekstra</strong>
+              <div class="tutorial-step-title">Sesuaikan Diskon &amp; Ekstra</div>
               <p>
-                Pastikan diskon group/voucher dan ongkir sudah sesuai. Klik <strong>+ Ekstra</strong> pada lauk tambahan (seperti telur/kerupuk) agar bebas pembagian ongkir &amp; biaya layanan.
+                Cek nominal diskon dan ongkir di bawah daftar pesanan. Klik <strong>+ Ekstra</strong> pada lauk tambahan (mis. telur/kerupuk) biar tidak ikut kena potongan ongkir &amp; biaya layanan.
               </p>
             </div>
           </li>
           <li class="tutorial-step">
             <span class="tutorial-num">3</span>
             <div class="tutorial-step-content">
-              <strong>Bagikan ke Grup WhatsApp</strong>
+              <div class="tutorial-step-title">Kirim ke Grup WhatsApp</div>
               <p>
-                Buka tab <strong>Chat WA</strong> untuk salin rincian teks, atau tab <strong>Struk</strong> lalu klik <strong>Copy Gambar Struk</strong> dan langsung <code>Ctrl+V</code> ke grup WA.
+                Salin rincian teks di tab <strong>Chat WA</strong>, atau buka tab <strong>Struk</strong> lalu klik <strong>Copy Gambar Struk</strong> dan langsung <code>Ctrl+V</code> ke grup WA.
               </p>
             </div>
           </li>
           <li class="tutorial-step">
             <span class="tutorial-num">4</span>
             <div class="tutorial-step-content">
-              <strong>Tandai Lunas &amp; Pantau Buku Utang</strong>
+              <div class="tutorial-step-title">Pantau Status Bayar</div>
               <p>
-                Di tab <strong>Bayar</strong>, centang teman yang sudah transfer dan pilih pocket-nya. Semua yang belum bayar otomatis terekap di menu <strong>Buku Utang</strong> &amp; <strong>Ringkasan</strong> di kanan atas.
+                Centang teman yang sudah transfer di tab <strong>Bayar</strong> beserta pocket-nya. Yang belum lunas otomatis terekap di <strong>Buku Utang</strong> &amp; <strong>Ringkasan</strong> di atas.
               </p>
             </div>
           </li>
         </ol>
 
         <div class="tutorial-tip">
-          <strong>Privasi aman:</strong> Semua histori hanya tersimpan di browsermu sendiri dan tidak ada penyimpanan nomor rekening.
+          <strong>Privasi aman:</strong> Semua data hanya tersimpan di browsermu sendiri dan tidak ada penyimpanan nomor rekening.
         </div>
       </div>
       <div class="modal-footer">
