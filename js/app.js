@@ -1989,10 +1989,23 @@
 
     sessions = Storage.loadSessions();
     activeSessionId = Storage.loadActiveSessionId();
+
+    // Auto-remove legacy default sample so previous visitors don't keep old sample usernames
+    const cleanedSessions = sessions.filter((s) => s && s.title !== 'Sambelan Jozz (Contoh)');
+    const removedLegacySample = cleanedSessions.length !== sessions.length;
+    if (removedLegacySample) {
+      sessions = cleanedSessions;
+      if (!sessions.some((s) => s.id === activeSessionId)) {
+        activeSessionId = sessions[0]?.id || '';
+      }
+    }
+
     if (sessions.length === 0) {
       const sample = Storage.createSampleSession();
       sessions = [sample];
       activeSessionId = sample.id;
+      persistAll();
+    } else if (removedLegacySample) {
       persistAll();
     }
     bindEvents();
