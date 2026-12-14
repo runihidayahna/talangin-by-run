@@ -1327,6 +1327,23 @@
     $('apiModalBackdrop').classList.add('hidden');
   }
 
+  function openClearModal(groupName) {
+    $('clearModalMessage').textContent = `Kosongkan semua item, diskon, biaya & screenshot di ${groupName || 'group ini'}?`;
+    $('clearModalBackdrop').classList.remove('hidden');
+  }
+
+  function closeClearModal() {
+    $('clearModalBackdrop').classList.add('hidden');
+  }
+
+  function openTutorialModal() {
+    $('tutorialModalBackdrop').classList.remove('hidden');
+  }
+
+  function closeTutorialModal() {
+    $('tutorialModalBackdrop').classList.add('hidden');
+  }
+
   // Wire events
   function bindEvents() {
     // Session title (syncs with empty/matching restaurant name & persists on input + change)
@@ -1364,11 +1381,53 @@
     $('btnNewSession').addEventListener('click', createNewSession);
     $('btnDrawerNew').addEventListener('click', createNewSession);
 
-    // Clear active group calculations & uploaded screenshots
+    // Clear active group calculations & uploaded screenshots (uses custom modal instead of window.confirm)
+    const executeClearGroup = () => {
+      const s = getActiveSession();
+      const g = getActiveGroup();
+      const prevResto = (g.restaurant || '').trim();
+
+      g.restaurant = '';
+      g.host = '';
+      g.items = [];
+      g.discountGroup = 0;
+      g.discountVoucher = 0;
+      g.discountOther = 0;
+      g.deliveryFee = 0;
+      g.serviceFee = 0;
+      g.otherFee = 0;
+      g.paymentStatus = {};
+      g.paymentMethod = {};
+      editingItemId = null;
+
+      if (
+        s.groups.length === 1 &&
+        (!s.title || s.title.includes('(Contoh)') || (prevResto && s.title === prevResto))
+      ) {
+        const dateStr = new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        });
+        s.title = `Makan Siang — ${dateStr}`;
+      }
+
+      pendingFiles.forEach((p) => URL.revokeObjectURL(p.url));
+      pendingFiles = [];
+      setScanStatus('', '');
+      closeClearModal();
+      persistAll();
+      renderPendingFiles();
+      renderAll();
+      showToast('Perhitungan dikosongkan');
+    };
+
     $('btnClearGroup').addEventListener('click', () => {
       const g = getActiveGroup();
       const hasData =
         (g.items && g.items.length > 0) ||
+        Boolean((g.restaurant || '').trim()) ||
+        Boolean((g.host || '').trim()) ||
         g.discountGroup ||
         g.discountVoucher ||
         g.discountOther ||
@@ -1382,29 +1441,34 @@
         return;
       }
 
-      if (!window.confirm(`Kosongkan semua item, diskon, biaya & screenshot di ${g.name || 'group ini'}?`)) {
-        return;
-      }
+      openClearModal(g.name || 'group ini');
+    });
 
-      g.restaurant = '';
-      g.host = '';
-      g.items = [];
-      g.discountGroup = 0;
-      g.discountVoucher = 0;
-      g.discountOther = 0;
-      g.deliveryFee = 0;
-      g.serviceFee = 0;
-      g.otherFee = 0;
-      g.paymentStatus = {};
-      g.paymentMethod = {};
+    $('btnConfirmClear').addEventListener('click', executeClearGroup);
+    $('btnCancelClear').addEventListener('click', closeClearModal);
+    $('btnCloseClearModal').addEventListener('click', closeClearModal);
+    $('clearModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('clearModalBackdrop')) closeClearModal();
+    });
 
-      pendingFiles.forEach((p) => URL.revokeObjectURL(p.url));
-      pendingFiles = [];
-      setScanStatus('', '');
-      persistAll();
-      renderPendingFiles();
-      renderAll();
-      showToast('Perhitungan dikosongkan');
+    // Tutorial modal
+    $('btnTutorial').addEventListener('click', openTutorialModal);
+    $('btnCloseTutorial').addEventListener('click', closeTutorialModal);
+    $('btnTutorialDone').addEventListener('click', closeTutorialModal);
+    $('tutorialModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('tutorialModalBackdrop')) closeTutorialModal();
+    });
+    $('btnTutorialApi').addEventListener('click', () => {
+      closeTutorialModal();
+      openApiModal();
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!$('clearModalBackdrop').classList.contains('hidden')) closeClearModal();
+      if (!$('tutorialModalBackdrop').classList.contains('hidden')) closeTutorialModal();
+      if (!$('apiModalBackdrop').classList.contains('hidden')) closeApiModal();
     });
 
     // Load Sample
@@ -1416,7 +1480,7 @@
       persistAll();
       renderAll();
       closeHistoryDrawer();
-      showToast('Contoh Sambelan Jozz dimuat');
+      showToast('Contoh pesanan dimuat');
     };
     $('btnLoadSample').addEventListener('click', loadSample);
     $('btnDrawerSample').addEventListener('click', loadSample);

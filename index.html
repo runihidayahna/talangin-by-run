@@ -60,6 +60,10 @@
           <span class="hide-sm">Histori</span>
           <span id="historyCountBadge" class="badge-pill">1</span>
         </button>
+        <button id="btnTutorial" class="btn btn-ghost" type="button" title="Panduan singkat cara pakai Talangin">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="hide-sm">Tutorial</span>
+        </button>
         <button id="btnApiSettings" class="btn btn-ghost" type="button" title="Pengaturan Gemini API">
           <span id="apiStatusDot" class="status-dot"></span>
           <span>API Key</span>
@@ -77,7 +81,7 @@
           id="sessionTitleInput"
           class="session-title-input"
           type="text"
-          placeholder="Nama pesanan (mis. Sambelan Jozz)"
+          placeholder="Nama pesanan (mis. Ayam Geprek Nusantara)"
           aria-label="Nama sesi pesanan"
         />
         <div class="session-btn-group">
@@ -147,7 +151,7 @@
           <div class="form-grid-3">
             <label class="field">
               <span>Nama Restoran</span>
-              <input id="inputRestaurant" type="text" placeholder="mis. Sambelan Jozz" />
+              <input id="inputRestaurant" type="text" placeholder="mis. Ayam Geprek Nusantara" />
             </label>
             <label class="field">
               <span>Nama Group</span>
@@ -155,7 +159,7 @@
             </label>
             <label class="field">
               <span>Host / Yang Nalangin</span>
-              <input id="inputHost" type="text" placeholder="mis. runilagi" />
+              <input id="inputHost" type="text" placeholder="mis. andi" />
             </label>
           </div>
         </section>
@@ -173,7 +177,7 @@
           <form id="quickAddForm" class="quick-add-box" autocomplete="off">
             <div class="quick-add-title">Tambah Item Baru</div>
             <div class="quick-add-grid-top">
-              <input id="qaBuyer" class="item-input" type="text" placeholder="Nama pemesan (mis. runilagi)" required />
+              <input id="qaBuyer" class="item-input" type="text" placeholder="Nama pemesan (mis. andi)" required />
               <input id="qaMenu" class="item-input" type="text" placeholder="Nama menu (mis. Paket Combo Ayam)" required />
             </div>
             <div class="quick-add-grid-bottom">
@@ -494,6 +498,88 @@
       <div class="modal-footer">
         <button id="btnClearApiKey" class="btn btn-danger-ghost btn-sm" type="button">Hapus Key</button>
         <button id="btnSaveApiKey" class="btn btn-primary" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal (replaces window.confirm for mobile/in-app browser compatibility) -->
+  <div id="clearModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal modal-confirm" role="dialog" aria-modal="true" aria-label="Konfirmasi Kosongkan Group">
+      <div class="modal-header">
+        <h2>Kosongkan Perhitungan?</h2>
+        <button id="btnCloseClearModal" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="clearModalMessage" class="modal-desc" style="margin-bottom: 0;">
+          Semua item, diskon, biaya, dan screenshot di group ini akan dikosongkan.
+        </p>
+      </div>
+      <div class="modal-footer modal-footer-end">
+        <button id="btnCancelClear" class="btn btn-outline btn-sm" type="button">Batal</button>
+        <button id="btnConfirmClear" class="btn btn-danger btn-sm" type="button">Ya, Kosongkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tutorial Modal -->
+  <div id="tutorialModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal modal-tutorial" role="dialog" aria-modal="true" aria-label="Cara Pakai Talangin">
+      <div class="modal-header">
+        <h2>Cara Pakai Talangin</h2>
+        <button id="btnCloseTutorial" class="btn-icon" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body tutorial-body">
+        <p class="modal-desc">
+          Hitung split bill makan siang kantor dalam hitungan detik — bisa scan screenshot ShopeeFood otomatis atau input manual.
+        </p>
+
+        <ol class="tutorial-steps">
+          <li class="tutorial-step">
+            <span class="tutorial-num">1</span>
+            <div class="tutorial-step-content">
+              <strong>Mulai dari Kosong atau Scan Screenshot</strong>
+              <p>
+                Klik <strong>Clear</strong> atau <strong>+ Pesanan Baru</strong> untuk menghapus contoh bawaan.
+                Untuk scan otomatis, isi <strong>API Key</strong> (gratis dari Google AI Studio), lalu upload atau tekan <code>Ctrl+V</code> beberapa screenshot ShopeeFood sekaligus. Tanpa API Key, kamu tetap bisa input manual lewat form <em>Tambah Item Baru</em>.
+              </p>
+            </div>
+          </li>
+          <li class="tutorial-step">
+            <span class="tutorial-num">2</span>
+            <div class="tutorial-step-content">
+              <strong>Cek Diskon, Ongkir &amp; Item Ekstra</strong>
+              <p>
+                Pastikan diskon group/voucher dan ongkir sudah sesuai. Klik <strong>+ Ekstra</strong> pada lauk tambahan (seperti telur/kerupuk) agar bebas pembagian ongkir &amp; biaya layanan.
+              </p>
+            </div>
+          </li>
+          <li class="tutorial-step">
+            <span class="tutorial-num">3</span>
+            <div class="tutorial-step-content">
+              <strong>Bagikan ke Grup WhatsApp</strong>
+              <p>
+                Buka tab <strong>Chat WA</strong> untuk salin rincian teks, atau tab <strong>Struk</strong> lalu klik <strong>Copy Gambar Struk</strong> dan langsung <code>Ctrl+V</code> ke grup WA.
+              </p>
+            </div>
+          </li>
+          <li class="tutorial-step">
+            <span class="tutorial-num">4</span>
+            <div class="tutorial-step-content">
+              <strong>Tandai Lunas &amp; Pantau Buku Utang</strong>
+              <p>
+                Di tab <strong>Bayar</strong>, centang teman yang sudah transfer dan pilih pocket-nya. Semua yang belum bayar otomatis terekap di menu <strong>Buku Utang</strong> &amp; <strong>Ringkasan</strong> di kanan atas.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="tutorial-tip">
+          <strong>Privasi aman:</strong> Semua histori hanya tersimpan di browsermu sendiri dan tidak ada penyimpanan nomor rekening.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutorialApi" class="btn btn-outline btn-sm" type="button">Atur API Key</button>
+        <button id="btnTutorialDone" class="btn btn-primary btn-sm" type="button">Mengerti</button>
       </div>
     </div>
   </div>

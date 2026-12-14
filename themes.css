@@ -310,7 +310,8 @@ html[data-theme="ramadan"] .ambient-layer {
 }
 html[data-theme="ramadan"] .btn-primary,
 html[data-theme="ramadan"] .brand-mark,
-html[data-theme="ramadan"] .group-tab.active {
+html[data-theme="ramadan"] .group-tab.active,
+html[data-theme="ramadan"] .tutorial-num {
   color: #18181b;
 }
 html[data-theme="ramadan"] .group-tab.active {
