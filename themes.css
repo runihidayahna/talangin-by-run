@@ -323,51 +323,6 @@ html[data-theme="ramadan"] .compact-item-row.is-extra {
   background: rgba(251, 191, 36, 0.06);
 }
 
-/* Bedug drummer perched cleanly right on top of the Scan Screenshot card border in Ramadan mode */
-.scanner-card {
-  position: relative;
-}
-
-.ramadan-bedug-perch {
-  display: none;
-  position: absolute;
-  bottom: 100%;
-  right: 20px;
-  width: 78px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-html[data-theme="ramadan"] .ramadan-bedug-perch {
-  display: block;
-}
-
-html[data-theme="ramadan"] .scanner-card {
-  margin-top: 24px;
-}
-
-.ramadan-bedug-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  opacity: 0.85;
-}
-
-@keyframes bedugBeat {
-  0%, 100% {
-    transform: rotate(0deg) scaleY(1);
-  }
-  20% {
-    transform: rotate(-3deg) scaleY(1.03);
-  }
-  38% {
-    transform: rotate(2.5deg) scaleY(0.97);
-  }
-  58% {
-    transform: rotate(-1.5deg) scaleY(1.01);
-  }
-}
-
 .scene-ramadan-night {
   mix-blend-mode: screen;
   opacity: 0.25;
