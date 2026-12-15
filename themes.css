@@ -580,7 +580,8 @@ html[data-theme="merdeka"] .ambient-layer {
 .theme-popover {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  left: 0;
+  right: auto;
   width: 310px;
   max-height: 78vh;
   overflow-y: auto;
@@ -682,10 +683,22 @@ html[data-theme="merdeka"] .ambient-layer {
   border-top: 1px solid var(--border);
 }
 
+@media (max-width: 960px) {
+  .theme-popover {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100vh - 84px);
+  }
+}
+
 @media (max-width: 600px) {
   .theme-popover {
-    width: 280px;
-    right: -40px;
+    top: 96px;
+    max-height: calc(100vh - 116px);
   }
   .decor-bottom-right,
   .decor-bottom-left {
