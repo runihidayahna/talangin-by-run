@@ -162,6 +162,12 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-left: auto;
+  order: 2;
+}
+
+.topbar-inner > .btn-tutorial {
+  order: 3;
 }
 
 .status-dot {
@@ -417,15 +423,19 @@ body {
 }
 
 .btn-tutorial {
-  background: var(--brand-soft);
+  background: var(--surface-2);
+  color: var(--ink-1);
+  border-color: var(--border);
+}
+
+.btn-tutorial .ico {
   color: var(--brand);
-  border-color: var(--brand-border);
 }
 
 .btn-tutorial:hover:not(:disabled) {
-  background: var(--brand);
-  color: #ffffff;
-  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: var(--brand-border);
 }
 
 .btn-danger-ghost {
@@ -2090,8 +2100,15 @@ body {
     gap: 8px;
   }
   .brand {
-    width: 100%;
+    width: auto;
     gap: 8px;
+    order: 1;
+  }
+  .topbar-inner > .btn-tutorial {
+    order: 2;
+    margin-left: auto;
+    padding: 6px 10px;
+    font-size: var(--text-xs);
   }
   .brand-mark {
     width: 30px;
@@ -2101,13 +2118,17 @@ body {
   .brand-title {
     font-size: var(--text-lg);
   }
-  .brand-theme-accent {
-    display: none !important;
+  .brand-theme-accent .brand-accent-img {
+    height: 26px;
   }
   .topbar-actions {
+    order: 3;
     width: 100%;
+    margin-left: 0;
     justify-content: space-between;
     gap: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2123,6 +2144,11 @@ body {
   }
   .card {
     padding: 14px;
+  }
+  .session-title-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
   .session-title-input {
     min-width: 0;
